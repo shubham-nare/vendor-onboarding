@@ -83,6 +83,7 @@ Render free sleeps after 15 minutes idle, and Neon suspends too. Document-only o
 - Switch the service to **Starter** for the review window; or
 - point an external pinger (for example UptimeRobot) at `/readyz` every 10 minutes. `/readyz` touches the DB once, so it wakes Neon as well (`/healthz` would not).
 - **Set up (2026-11-06):** `.github/workflows/keepalive.yml` pings `/healthz` and `/readyz` every 10 minutes from GitHub Actions (it can start a few minutes late). Add cron-job.org on `/healthz` every 5 minutes for reliability. Disable both after the review window.
+- **Night break (2026-11-22):** Render free hours (750 per workspace per month) are shared with the Haq site (haq-ai-lawyer.onrender.com). Until 30 Nov both pingers run only 08:00-24:00 India time; 1-3 Dec all day; the workflow disables itself after 3 Dec. cron-job.org: one job for November daytime, one for 1-3 Dec all day.
 
 ## 5. Warm-up before recording
 1. Open the site early (and `/readyz`) until it answers 200.
